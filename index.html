@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Messaging Experiment</title>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+      margin: 0;
+      background: #f7f7f8;
+      color: #111;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      margin-top: 40px;
+    }
+
+    button {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #888;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 id="headline">Messaging is product experience</h1>
+
+  <p id="subtext">
+    How you explain a product shapes how it is understood, adopted, and valued.
+  </p>
+
+  <div class="card">
+    <p id="variant">
+      Good messaging reduces cognitive load and improves decision-making clarity.
+    </p>
+
+    <button onclick="nextVariant()">Try another framing</button>
+  </div>
+
+  <div class="small">
+    Marketing experiment — exploring how framing changes perception
+  </div>
+
+</div>
+
+<script>
+  const variants = [
+    "Good messaging reduces cognitive load and improves decision-making clarity.",
+    "Clear positioning helps users understand value in seconds, not minutes.",
+    "Messaging is not description — it is product interpretation.",
+    "How you frame value defines how the product is perceived."
+  ];
+
+  let i = 0;
+
+  function nextVariant() {
+    i = (i + 1) % variants.length;
+    document.getElementById("variant").innerText = variants[i];
+  }
+</script>
+
+</body>
+</html>
